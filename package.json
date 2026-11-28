@@ -9,8 +9,9 @@
     "formats": "node bin/builder.ts --list",
     "generate": "node bin/builder.ts",
     "lint": "biome lint .",
+    "test": "node --test",
     "typecheck": "tsc --noEmit",
-    "verify": "pnpm typecheck && pnpm lint && pnpm check"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm check"
   },
   "repository": {
     "type": "git",
