@@ -1,10 +1,18 @@
 import type { Palette } from "../palette.ts";
 import { lower } from "../color.ts";
+import { ansi16 } from "../terminal.ts";
 
 const BT = "`";
 
-export const gnome = (p: Palette): string =>
-  String.raw`#!/usr/bin/env bash
+export const gnome = (p: Palette): string => {
+  const dconfPalette = ansi16(p)
+    .map((color) => `'${lower(color.hex)}'`)
+    .join(", ");
+  const gconfPalette = ansi16(p)
+    .map((color) => lower(color.hex))
+    .join(":");
+
+  return String.raw`#!/usr/bin/env bash
 # Base16 - Gnome Terminal color scheme install script
 
 [[ -z "$PROFILE_NAME" ]] && PROFILE_NAME="srcery"
@@ -64,7 +72,7 @@ if which "$DCONF" > /dev/null 2>&1; then
 
     # update profile values with theme options
     dset visible-name "'$PROFILE_NAME'"
-    dset palette "['${lower(p.black.hex)}', '${lower(p.red.hex)}', '${lower(p.green.hex)}', '${lower(p.yellow.hex)}', '${lower(p.blue.hex)}', '${lower(p.magenta.hex)}', '${lower(p.cyan.hex)}', '${lower(p.white.hex)}', '${lower(p.bright_black.hex)}', '${lower(p.bright_red.hex)}', '${lower(p.bright_green.hex)}', '${lower(p.bright_yellow.hex)}', '${lower(p.bright_blue.hex)}', '${lower(p.bright_magenta.hex)}', '${lower(p.bright_cyan.hex)}', '${lower(p.bright_white.hex)}']"
+    dset palette "[${dconfPalette}]"
     dset background-color "'${lower(p.black.hex)}'"
     dset foreground-color "'${lower(p.bright_white.hex)}'"
     dset bold-color "'${lower(p.bright_white.hex)}'"
@@ -114,7 +122,7 @@ glist_append() {
 glist_append string /apps/gnome-terminal/global/profile_list "$PROFILE_SLUG"
 
 gset string visible_name "$PROFILE_NAME"
-gset string palette "${lower(p.black.hex)}:${lower(p.red.hex)}:${lower(p.green.hex)}:${lower(p.yellow.hex)}:${lower(p.blue.hex)}:${lower(p.magenta.hex)}:${lower(p.cyan.hex)}:${lower(p.white.hex)}:${lower(p.bright_black.hex)}:${lower(p.bright_red.hex)}:${lower(p.bright_green.hex)}:${lower(p.bright_yellow.hex)}:${lower(p.bright_blue.hex)}:${lower(p.bright_magenta.hex)}:${lower(p.bright_cyan.hex)}:${lower(p.bright_white.hex)}"
+gset string palette "${gconfPalette}"
 gset string background_color "${lower(p.black.hex)}"
 gset string foreground_color "${lower(p.bright_white.hex)}"
 gset string bold_color "${lower(p.bright_white.hex)}"
@@ -127,3 +135,4 @@ unset PROFILE_SLUG
 unset DCONF
 unset UUIDGEN
 `;
+};

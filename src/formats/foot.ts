@@ -1,32 +1,27 @@
 import type { Palette } from "../palette.ts";
 import { sub } from "../color.ts";
+import { ansi, ansiBright, terminal } from "../terminal.ts";
 
-export const foot = (p: Palette): string =>
-  `# https://github.com/srcery-colors/srcery-terminal/
+export const foot = (p: Palette): string => {
+  const regular = ansi(p)
+    .map((color, index) => `regular${index}=${sub(color.hex)}`)
+    .join("\n");
+  const bright = ansiBright(p)
+    .map((color, index) => `bright${index}=${sub(color.hex)}`)
+    .join("\n");
+
+  return `# https://github.com/srcery-colors/srcery-terminal/
 # Special
 
 [cursor]
-color=${sub(p.black.hex)} ${sub(p.bright_yellow.hex)}
+color=${sub(terminal(p).background.hex)} ${sub(terminal(p).cursor.hex)}
 
 [colors]
-foreground=${sub(p.bright_white.hex)}
-background=${sub(p.black.hex)}
+foreground=${sub(terminal(p).foreground.hex)}
+background=${sub(terminal(p).background.hex)}
 
-regular0=${sub(p.black.hex)}
-regular1=${sub(p.red.hex)}
-regular2=${sub(p.green.hex)}
-regular3=${sub(p.yellow.hex)}
-regular4=${sub(p.blue.hex)}
-regular5=${sub(p.magenta.hex)}
-regular6=${sub(p.cyan.hex)}
-regular7=${sub(p.white.hex)}
+${regular}
 
-bright0=${sub(p.bright_black.hex)}
-bright1=${sub(p.bright_red.hex)}
-bright2=${sub(p.bright_green.hex)}
-bright3=${sub(p.bright_yellow.hex)}
-bright4=${sub(p.bright_blue.hex)}
-bright5=${sub(p.bright_magenta.hex)}
-bright6=${sub(p.bright_cyan.hex)}
-bright7=${sub(p.bright_white.hex)}
+${bright}
 `;
+};

@@ -1,12 +1,18 @@
 import type { Palette } from "../palette.ts";
 import { double } from "../color.ts";
+import { ansi16, terminal } from "../terminal.ts";
 
-export const xfce = (p: Palette): string =>
-  `[Scheme]
+export const xfce = (p: Palette): string => {
+  const palette = ansi16(p)
+    .map((color) => double(color.hex))
+    .join(";");
+
+  return `[Scheme]
 Name=srcery
-ColorCursor=${double(p.bright_yellow.hex)}
+ColorCursor=${double(terminal(p).cursor.hex)}
 ColorCursorUseDefault=FALSE
-ColorForeground=${double(p.bright_white.hex)}
-ColorBackground=${double(p.black.hex)}
-ColorPalette=${double(p.black.hex)};${double(p.red.hex)};${double(p.green.hex)};${double(p.yellow.hex)};${double(p.blue.hex)};${double(p.magenta.hex)};${double(p.cyan.hex)};${double(p.white.hex)};${double(p.bright_black.hex)};${double(p.bright_red.hex)};${double(p.bright_green.hex)};${double(p.bright_yellow.hex)};${double(p.bright_blue.hex)};${double(p.bright_magenta.hex)};${double(p.bright_cyan.hex)};${double(p.bright_white.hex)}
+ColorForeground=${double(terminal(p).foreground.hex)}
+ColorBackground=${double(terminal(p).background.hex)}
+ColorPalette=${palette}
 `;
+};

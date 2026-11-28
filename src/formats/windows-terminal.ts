@@ -1,7 +1,45 @@
 import type { Palette } from "../palette.ts";
+import { ansi, ansiBright, terminal } from "../terminal.ts";
 
-export const windowsTerminal = (p: Palette): string =>
-  `{
+const normalNames = [
+  "black",
+  "red",
+  "green",
+  "yellow",
+  "blue",
+  "purple",
+  "cyan",
+  "white",
+];
+
+const brightNames = [
+  "brightBlack",
+  "brightRed",
+  "brightGreen",
+  "brightYellow",
+  "brightBlue",
+  "brightPurple",
+  "brightCyan",
+  "brightWhite",
+];
+
+export const windowsTerminal = (p: Palette): string => {
+  const normal = ansi(p);
+  const bright = ansiBright(p);
+  const palette = [
+    ...normalNames.map(
+      (name, index) => `      "${name}": "${normal[index].hex}",`,
+    ),
+    ...brightNames.map(
+      (name, index) => `      "${name}": "${bright[index].hex}",`,
+    ),
+    `      "foreground": "${terminal(p).foreground.hex}",`,
+    `      "background": "${terminal(p).background.hex}",`,
+    `      "cursorColor": "${terminal(p).cursor.hex}",`,
+    `      "selectionBackground": "${terminal(p).selectionBackground.hex}"`,
+  ].join("\n");
+
+  return `{
   "profiles": {
     "defaults": {
       "colorScheme": "Srcery"
@@ -10,27 +48,9 @@ export const windowsTerminal = (p: Palette): string =>
   "schemes": [
     {
       "name": "Srcery",
-      "black": "${p.black.hex}",
-      "red": "${p.red.hex}",
-      "green": "${p.green.hex}",
-      "yellow": "${p.yellow.hex}",
-      "blue": "${p.blue.hex}",
-      "purple": "${p.magenta.hex}",
-      "cyan": "${p.cyan.hex}",
-      "white": "${p.white.hex}",
-      "brightBlack": "${p.bright_black.hex}",
-      "brightRed": "${p.bright_red.hex}",
-      "brightGreen": "${p.bright_green.hex}",
-      "brightYellow": "${p.bright_yellow.hex}",
-      "brightBlue": "${p.bright_blue.hex}",
-      "brightPurple": "${p.bright_magenta.hex}",
-      "brightCyan": "${p.bright_cyan.hex}",
-      "brightWhite": "${p.bright_white.hex}",
-      "foreground": "${p.bright_white.hex}",
-      "background": "${p.black.hex}",
-      "cursorColor": "${p.bright_yellow.hex}",
-      "selectionBackground": "${p.bright_white.hex}"
+${palette}
     }
   ]
 }
 `;
+};

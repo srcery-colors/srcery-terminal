@@ -1,35 +1,29 @@
 import type { Palette } from "../palette.ts";
 import { lower } from "../color.ts";
+import { ansi, ansiBright, terminal } from "../terminal.ts";
 
-export const st = (p: Palette): string =>
-  `/* Terminal colors (16 first used in escape sequence) */
+export const st = (p: Palette): string => {
+  const normal = ansi(p)
+    .map((color) => `\t"${lower(color.hex)}",`)
+    .join("\n");
+  const bright = ansiBright(p)
+    .map((color) => `\t"${lower(color.hex)}",`)
+    .join("\n");
+
+  return `/* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* 8 normal colors */
-	"${lower(p.black.hex)}",
-	"${lower(p.red.hex)}",
-	"${lower(p.green.hex)}",
-	"${lower(p.yellow.hex)}",
-	"${lower(p.blue.hex)}",
-	"${lower(p.magenta.hex)}",
-	"${lower(p.cyan.hex)}",
-	"${lower(p.white.hex)}",
+\t/* 8 normal colors */
+${normal}
 
-	/* 8 bright colors */
-	"${lower(p.bright_black.hex)}",
-	"${lower(p.bright_red.hex)}",
-	"${lower(p.bright_green.hex)}",
-	"${lower(p.bright_yellow.hex)}",
-	"${lower(p.bright_blue.hex)}",
-	"${lower(p.bright_magenta.hex)}",
-	"${lower(p.bright_cyan.hex)}",
-	"${lower(p.bright_white.hex)}",
+\t/* 8 bright colors */
+${bright}
 
-	[255] = 0,
+\t[255] = 0,
 
-	/* more colors can be added after 255 to use with DefaultXX */
-	"${lower(p.bright_white.hex)}", /* foreground */
-	"${lower(p.black.hex)}", /* background */
-	"${lower(p.bright_yellow.hex)}", /* cursor */
+\t/* more colors can be added after 255 to use with DefaultXX */
+\t"${lower(terminal(p).foreground.hex)}", /* foreground */
+\t"${lower(terminal(p).background.hex)}", /* background */
+\t"${lower(terminal(p).cursor.hex)}", /* cursor */
 };
 
 /*
@@ -41,3 +35,4 @@ unsigned int defaultbg = 257;
 unsigned int defaultcs = 258;
 static unsigned int defaultrcs = 257;
 `;
+};

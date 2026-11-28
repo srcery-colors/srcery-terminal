@@ -1,24 +1,22 @@
 import type { Palette } from "../palette.ts";
 import { join } from "../color.ts";
+import { ansi, ansiBright, terminal } from "../terminal.ts";
 
-export const mintty = (p: Palette): string =>
-  `BackgroundColour=${join(p.black.rgb)}
-ForegroundColour=${join(p.bright_white.rgb)}
-CursorColour=${join(p.bright_yellow.rgb)}
-Black=${join(p.black.rgb)}
-BoldBlack=${join(p.bright_black.rgb)}
-Red=${join(p.red.rgb)}
-BoldRed=${join(p.bright_red.rgb)}
-Green=${join(p.green.rgb)}
-BoldGreen=${join(p.bright_green.rgb)}
-Yellow=${join(p.yellow.rgb)}
-BoldYellow=${join(p.bright_yellow.rgb)}
-Blue=${join(p.blue.rgb)}
-BoldBlue=${join(p.bright_blue.rgb)}
-Magenta=${join(p.magenta.rgb)}
-BoldMagenta=${join(p.bright_magenta.rgb)}
-Cyan=${join(p.cyan.rgb)}
-BoldCyan=${join(p.bright_cyan.rgb)}
-White=${join(p.white.rgb)}
-BoldWhite=${join(p.bright_white.rgb)}
+const names = ["Black", "Red", "Green", "Yellow", "Blue", "Magenta", "Cyan", "White"];
+
+export const mintty = (p: Palette): string => {
+  const normal = ansi(p);
+  const bright = ansiBright(p);
+  const palette = names
+    .map(
+      (name, index) =>
+        `${name}=${join(normal[index].rgb)}\nBold${name}=${join(bright[index].rgb)}`,
+    )
+    .join("\n");
+
+  return `BackgroundColour=${join(terminal(p).background.rgb)}
+ForegroundColour=${join(terminal(p).foreground.rgb)}
+CursorColour=${join(terminal(p).cursor.rgb)}
+${palette}
 `;
+};
