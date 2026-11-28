@@ -1,9 +1,19 @@
 import type { Palette } from "../palette.ts";
+import type { FormatInfo } from "./types.ts";
 
 const BT = "`";
 
-export const readme = (p: Palette): string => {
-  const rows = Object.entries(p)
+export const readme = (
+  p: Palette,
+  formats: readonly FormatInfo[],
+): string => {
+  const configRows = formats
+    .map(
+      (format) =>
+        `| ${format.label} | [${format.output}](./${format.output}) |`,
+    )
+    .join("\n");
+  const paletteRows = Object.entries(p)
     .map(
       ([name, color]) =>
         `| ![${name}](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/${name}_24.jpg) | ${name}  | ${color.index} | ${color.hex} | ${color.rgb.join(", ")} | ${color.hsl.join(", ")} |`,
@@ -17,35 +27,38 @@ export const readme = (p: Palette): string => {
 <h2 align="center">Terminal configurations</h2>
 
 <p align="center">
-Pregenerated configurations using the Srcery
-<a href="https://github.com/srcery-colors/srcery-palette">palette.</a>
-Pick and choose for your favorite terminal emulator
+Pregenerated configurations for the Srcery color scheme.<br>
+Pick your terminal below and copy the file into place. No build step required.
 </p>
+
+## Getting started
+
+Choose your terminal from the list below and copy the linked configuration to
+the location it reads. See your terminal's documentation for the exact path;
+most pick up the file after a restart or config reload.
+
+## Supported terminals
+
+| Terminal | Configuration |
+| --- | --- |
+${configRows}
 
 ## Palette
 
+All configurations use the
+[Srcery palette](https://github.com/srcery-colors/srcery-palette):
+
 | IMG  | NAME | INDEX | HEX | RGB  | HSL |
 |------|------|-------|-----|------|-----|
-${rows}
+${paletteRows}
 
-## Development
-### Requirements
-[Node.js 26](https://nodejs.org/en/) and [pnpm 12](https://pnpm.io/) are required to build the terminal configurations.
+## Contributing
 
-### Changing readme
+The configurations are generated from TypeScript renderers. See
+[CONTRIBUTING.md](./CONTRIBUTING.md) for the development workflow.
 
-${BT}README.md${BT} along with the configs are generated, edit ${BT}src/formats/readme.ts${BT}
-and run ${BT}pnpm generate${BT} to update docs.
+## License
 
-### Generating configurations
-To get a list of available configurations call ${BT}pnpm formats${BT}. By editing the
-relevant renderer for any given configuration (located in ${BT}./src/formats${BT}) and
-calling ${BT}pnpm generate${BT} will generate a new configuration.
-
-To make a single config, say ${BT}xresources${BT} call generate like this:
-
-${BT}${BT}${BT} shell
-pnpm generate xresources
-${BT}${BT}${BT}
+Released under the [MIT License](./LICENSE).
 `;
 };

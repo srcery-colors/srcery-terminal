@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import pkg from "../package.json" with { type: "json" };
 import { palette } from "../src/palette.ts";
 import { type FormatName, formats, isFormatName } from "../src/formats/index.ts";
+import type { FormatInfo } from "../src/formats/types.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -59,13 +60,21 @@ Options:
   const names =
     selected.length > 0 ? selected : (Object.keys(formats) as FormatName[]);
 
+  const configs: FormatInfo[] = Object.entries(formats)
+    .filter(([name]) => name !== "md")
+    .map(([name, format]) => ({
+      name,
+      label: format.label,
+      output: format.output,
+    }));
+
   if (values.check) {
     const stale: string[] = [];
 
     for (const name of names) {
       const format = formats[name];
       const file = path.resolve(root, format.output);
-      const expected = format.render(palette);
+      const expected = format.render(palette, configs);
 
       let actual: string;
       try {
@@ -97,7 +106,7 @@ Options:
     const format = formats[name];
     const file = path.resolve(root, format.output);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, format.render(palette));
+    fs.writeFileSync(file, format.render(palette, configs));
     console.log(`wrote ${format.output}`);
   }
 

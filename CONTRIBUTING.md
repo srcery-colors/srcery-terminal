@@ -41,7 +41,8 @@ The terminal configs and `README.md` are generated. The source of truth is
    export const example = (p: Palette): string => `...`;
    ```
 
-2. Register it in `src/formats/index.ts` with its output path.
+2. Register it in `src/formats/index.ts` with a display label and its output
+   path.
 3. Run `pnpm generate`.
 4. Commit the renderer, registry entry, and generated config.
 
