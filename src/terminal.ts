@@ -11,7 +11,7 @@ export const ansiNames = [
   "white",
 ] as const;
 
-export const ansiBrightNames = [
+const ansiBrightNames = [
   "bright_black",
   "bright_red",
   "bright_green",
@@ -21,8 +21,6 @@ export const ansiBrightNames = [
   "bright_cyan",
   "bright_white",
 ] as const;
-
-export const ansi16Names = [...ansiNames, ...ansiBrightNames] as const;
 
 export function ansi(p: Palette): readonly PaletteColor[] {
   return ansiNames.map((name) => p[name]);

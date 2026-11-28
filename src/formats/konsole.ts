@@ -1,5 +1,4 @@
 import type { Palette } from "../palette.ts";
-import { join } from "../color.ts";
 import { ansi, ansiBright, terminal } from "../terminal.ts";
 
 export const konsole = (p: Palette): string => {
@@ -8,23 +7,23 @@ export const konsole = (p: Palette): string => {
   const palette = normal
     .map(
       (color, index) =>
-        `[Color${index}]\nColor=${join(color.rgb)}\n\n[Color${index}Intense]\nColor=${join(bright[index].rgb)}`,
+        `[Color${index}]\nColor=${color.rgb.join(",")}\n\n[Color${index}Intense]\nColor=${bright[index].rgb.join(",")}`,
     )
     .join("\n\n");
 
   return `# --- special colors ---
 
 [Background]
-Color=${join(terminal(p).background.rgb)}
+Color=${terminal(p).background.rgb.join(",")}
 
 [BackgroundIntense]
-Color=${join(terminal(p).background.rgb)}
+Color=${terminal(p).background.rgb.join(",")}
 
 [Foreground]
-Color=${join(terminal(p).foreground.rgb)}
+Color=${terminal(p).foreground.rgb.join(",")}
 
 [ForegroundIntense]
-Color=${join(terminal(p).foreground.rgb)}
+Color=${terminal(p).foreground.rgb.join(",")}
 Bold=true
 
 # --- standard colors ---

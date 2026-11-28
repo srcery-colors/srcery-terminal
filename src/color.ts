@@ -10,14 +10,6 @@ export function double(hex: string): string {
   return `#${red}${red}${green}${green}${blue}${blue}`.toLowerCase();
 }
 
-export function sub(hex: string, index = 1): string {
-  return hex.substring(index).toLowerCase();
-}
-
-export function join(values: readonly unknown[], separator = ","): string {
-  return values.join(separator);
-}
-
-export function avgRGB(value: number): number {
-  return value / 255;
+export function sub(hex: string): string {
+  return hex.substring(1).toLowerCase();
 }

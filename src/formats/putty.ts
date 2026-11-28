@@ -1,5 +1,4 @@
 import type { Palette } from "../palette.ts";
-import { join } from "../color.ts";
 import { ansi, ansiBright, terminal } from "../terminal.ts";
 
 export const putty = (p: Palette): string => {
@@ -8,19 +7,19 @@ export const putty = (p: Palette): string => {
   const palette = normal
     .map(
       (color, index) =>
-        `"Colour${6 + index * 2}"="${join(color.rgb)}"\n"Colour${7 + index * 2}"="${join(bright[index].rgb)}"`,
+        `"Colour${6 + index * 2}"="${color.rgb.join(",")}"\n"Colour${7 + index * 2}"="${bright[index].rgb.join(",")}"`,
     )
     .join("\n");
 
   return String.raw`Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\Default%20Settings]
-"Colour0"="${join(terminal(p).foreground.rgb)}"
-"Colour1"="${join(terminal(p).foreground.rgb)}"
-"Colour2"="${join(terminal(p).background.rgb)}"
-"Colour3"="${join(terminal(p).background.rgb)}"
-"Colour4"="${join(terminal(p).background.rgb)}"
-"Colour5"="${join(p.yellow.rgb)}"
+"Colour0"="${terminal(p).foreground.rgb.join(",")}"
+"Colour1"="${terminal(p).foreground.rgb.join(",")}"
+"Colour2"="${terminal(p).background.rgb.join(",")}"
+"Colour3"="${terminal(p).background.rgb.join(",")}"
+"Colour4"="${terminal(p).background.rgb.join(",")}"
+"Colour5"="${p.yellow.rgb.join(",")}"
 ${palette}
 `;
 };

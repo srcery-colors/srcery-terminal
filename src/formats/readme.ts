@@ -1,5 +1,4 @@
 import type { Palette } from "../palette.ts";
-import { join } from "../color.ts";
 
 const BT = "`";
 
@@ -7,7 +6,7 @@ export const readme = (p: Palette): string => {
   const rows = Object.entries(p)
     .map(
       ([name, color]) =>
-        `| ![${name}](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/${name}_24.jpg) | ${name}  | ${color.index} | ${color.hex} | ${join(color.rgb, ", ")} | ${join(color.hsl, ", ")} |`,
+        `| ![${name}](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/${name}_24.jpg) | ${name}  | ${color.index} | ${color.hex} | ${color.rgb.join(", ")} | ${color.hsl.join(", ")} |`,
     )
     .join("\n");
 

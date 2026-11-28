@@ -1,5 +1,4 @@
 import type { Palette, PaletteColor } from "../palette.ts";
-import { avgRGB } from "../color.ts";
 import { ansi16, terminal } from "../terminal.ts";
 
 // iTerm2 exports dictionaries sorted by key name, which is why 10-15 come
@@ -12,11 +11,11 @@ function colorDict(key: string, color: PaletteColor): string {
 \t\t<key>Color Space</key>
 \t\t<string>sRGB</string>
 \t\t<key>Blue Component</key>
-\t\t<real>${avgRGB(color.rgb[2])}</real>
+\t\t<real>${color.rgb[2] / 255}</real>
 \t\t<key>Green Component</key>
-\t\t<real>${avgRGB(color.rgb[1])}</real>
+\t\t<real>${color.rgb[1] / 255}</real>
 \t\t<key>Red Component</key>
-\t\t<real>${avgRGB(color.rgb[0])}</real>
+\t\t<real>${color.rgb[0] / 255}</real>
 \t</dict>`;
 }
 
