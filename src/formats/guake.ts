@@ -1,10 +1,10 @@
 import type { Palette } from "../palette.ts";
-import { double } from "../color.ts";
+import { doubleBytes } from "../color.ts";
 import { ansi16, terminal } from "../terminal.ts";
 
 export const guake = (p: Palette): string => {
   const palette = ansi16(p)
-    .map((color) => double(color.hex))
+    .map((color) => doubleBytes(color.hex))
     .join(":");
 
   return `#!/bin/bash
@@ -16,8 +16,8 @@ export const guake = (p: Palette): string => {
 #
 # Alternatively copy lines below directly into your shell.
 
-gconftool-2 -s -t string /apps/guake/style/background/color '${double(terminal(p).background.hex)}'
-gconftool-2 -s -t string /apps/guake/style/font/color '${double(terminal(p).foreground.hex)}'
+gconftool-2 -s -t string /apps/guake/style/background/color '${doubleBytes(terminal(p).background.hex)}'
+gconftool-2 -s -t string /apps/guake/style/font/color '${doubleBytes(terminal(p).foreground.hex)}'
 gconftool-2 -s -t string /apps/guake/style/font/palette '${palette}'
 `;
 };
