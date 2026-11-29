@@ -1,8 +1,6 @@
 import type { Palette } from "../palette.ts";
 import type { FormatInfo } from "./types.ts";
 
-const BT = "`";
-
 export const readme = (
   p: Palette,
   formats: readonly FormatInfo[],

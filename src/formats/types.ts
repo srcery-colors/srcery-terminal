@@ -1,7 +1,6 @@
 import type { Palette } from "../palette.ts";
 
 export interface FormatInfo {
-  name: string;
   label: string;
   output: string;
 }

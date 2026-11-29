@@ -62,8 +62,7 @@ Options:
 
   const configs: FormatInfo[] = Object.entries(formats)
     .filter(([name]) => name !== "md")
-    .map(([name, format]) => ({
-      name,
+    .map(([,format]) => ({
       label: format.label,
       output: format.output,
     }));
