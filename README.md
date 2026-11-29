@@ -5,12 +5,49 @@
 <h2 align="center">Terminal configurations</h2>
 
 <p align="center">
-Pregenerated configurations using the Srcery
-<a href="https://github.com/srcery-colors/srcery-palette">palette.</a>
-Pick and choose for your favorite terminal emulator
+Pregenerated configurations for the Srcery color scheme.<br>
+Pick your terminal below and copy the file into place. No build step required.
 </p>
 
+## Getting started
+
+Choose your terminal from the list below and copy the linked configuration to
+the location it reads. See your terminal's documentation for the exact path;
+most pick up the file after a restart or config reload.
+
+## Supported terminals
+
+| Terminal | Configuration |
+| --- | --- |
+| Alacritty | [alacritty/srcery_alacritty.toml](./alacritty/srcery_alacritty.toml) |
+| Blink Shell | [blink/srcery_blink.js](./blink/srcery_blink.js) |
+| Chrome Secure Shell | [chrome_secure_shell/srcery_chrome_secure_shell.prefs.js](./chrome_secure_shell/srcery_chrome_secure_shell.prefs.js) |
+| foot | [foot/foot.ini](./foot/foot.ini) |
+| Genode Terminal | [genode-terminal/srcery_genode-terminal.config](./genode-terminal/srcery_genode-terminal.config) |
+| Ghostty | [ghostty/srcery](./ghostty/srcery) |
+| GNOME Terminal | [gnome-terminal/srcery_gnome-terminal.sh](./gnome-terminal/srcery_gnome-terminal.sh) |
+| Guake | [guake/srcery_guake.sh](./guake/srcery_guake.sh) |
+| iTerm2 | [iterm/srcery_iterm.itermcolors](./iterm/srcery_iterm.itermcolors) |
+| Kitty | [kitty/srcery_kitty.conf](./kitty/srcery_kitty.conf) |
+| Konsole | [konsole/srcery_konsole.colorscheme](./konsole/srcery_konsole.colorscheme) |
+| Linux virtual console | [linux_vc/srcery_linux_vc.sh](./linux_vc/srcery_linux_vc.sh) |
+| LXTerminal | [lxterminal/srcery_lxterminal.conf](./lxterminal/srcery_lxterminal.conf) |
+| Mintty | [mintty/srcery_mintty.conf](./mintty/srcery_mintty.conf) |
+| Pantheon Terminal | [pantheon-terminal/srcery_pantheon-terminal.sh](./pantheon-terminal/srcery_pantheon-terminal.sh) |
+| PuTTY | [putty/srcery_putty.reg](./putty/srcery_putty.reg) |
+| st | [st/srcery_st.h](./st/srcery_st.h) |
+| Terminator | [terminator/srcery_terminator.config](./terminator/srcery_terminator.config) |
+| Termite | [termite/srcery_termite.ini](./termite/srcery_termite.ini) |
+| Termux | [termux/srcery_colors.properties](./termux/srcery_colors.properties) |
+| Tilix | [tilix/srcery_tilix.json](./tilix/srcery_tilix.json) |
+| Windows Terminal | [windows_terminal/srcery_settings.json](./windows_terminal/srcery_settings.json) |
+| Xfce Terminal | [xfce4/srcery_xfce4.theme](./xfce4/srcery_xfce4.theme) |
+| Xresources | [xresources/srcery.xresources](./xresources/srcery.xresources) |
+
 ## Palette
+
+All configurations use the
+[Srcery palette](https://github.com/srcery-colors/srcery-palette):
 
 | IMG  | NAME | INDEX | HEX | RGB  | HSL |
 |------|------|-------|-----|------|-----|
@@ -46,22 +83,11 @@ Pick and choose for your favorite terminal emulator
 | ![gray6](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/gray6_24.jpg) | gray6  | 240 | #504D47 | 80, 77, 71 | 40, 6%, 30% |
 | ![hard_black](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/hard_black_24.jpg) | hard_black  | 232 | #0E0D0C | 14, 13, 12 | 30, 5%, 5% |
 
-## Development
-### Requirements
-[Node.js 26](https://nodejs.org/en/) and [pnpm 12](https://pnpm.io/) are required to build the terminal configurations.
+## Contributing
 
-### Changing readme
+The configurations are generated from TypeScript renderers. See
+[CONTRIBUTING.md](./CONTRIBUTING.md) for the development workflow.
 
-`README.md` along with the configs are generated, edit `templates/README.hbs`
-and run `make README.md` to update docs.
+## License
 
-### Generating configurations
-To get a list of available configurations call `make list`. By editing the
-relevant template for any given configuration (located in `./templates`) and
-calling `make` will generate a new configuration.
-
-To make a single config, say `xresources` call make like this:
-
-``` shell
-make xresources/srcery.xresources
-```
+Released under the [MIT License](./LICENSE).
