@@ -29,7 +29,7 @@
   },
   "homepage": "https://github.com/srcery-colors/srcery-terminal#readme",
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@srcery-colors/srcery-palette": "2.1.1",
     "@types/node": "26.6.11",
     "typescript": "7.0.2"
