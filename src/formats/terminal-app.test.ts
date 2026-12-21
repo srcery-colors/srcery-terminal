@@ -5,17 +5,17 @@ import { palette } from "../palette.ts";
 import { terminal } from "../terminal.ts";
 import { encodeTerminalColor, terminalApp } from "./terminal-app.ts";
 
-const legacyAnsiBlack = [
+const deviceRgbAnsiBlack = [
   "YnBsaXN0MDDUAQIDBAUGFRZYJHZlcnNpb25YJG9iamVjdHNZJGFyY2hpdmVyVCR0b3AS",
   "AAGGoKMHCA9VJG51bGzTCQoLDA0OVU5TUkdCXE5TQ29sb3JTcGFjZVYkY2xhc3NPECcw",
-  "LjEwOTgwMzkyMTYgMC4xMDU4ODIzNTI5IDAuMDk4MDM5MjE1NwAQAYAC0hAREhNaJGNs",
+  "LjEwOTgwMzkyMTYgMC4xMDU4ODIzNTI5IDAuMDk4MDM5MjE1NwAQAoAC0hAREhNaJGNs",
   "YXNzbmFtZVgkY2xhc3Nlc1dOU0NvbG9yohIUWE5TT2JqZWN0XxAPTlNLZXllZEFyY2hp",
   "dmVy0RcYVHJvb3SAAQgRGiMtMjc7QUhOW2KMjpCVoKmxtL3P0tcAAAAAAAABAQAAAAAA",
   "AAAZAAAAAAAAAAAAAAAAAAAA2Q==",
 ].join("\n\t");
 
-test("encodeTerminalColor matches the legacy Terminal.app archive", () => {
-  assert.equal(encodeTerminalColor([28, 27, 25]), legacyAnsiBlack);
+test("encodeTerminalColor uses the device RGB color space", () => {
+  assert.equal(encodeTerminalColor([28, 27, 25]), deviceRgbAnsiBlack);
 });
 
 test("encodeTerminalColor pads components to ten decimals", () => {
