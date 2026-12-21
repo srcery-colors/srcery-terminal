@@ -36,6 +36,7 @@ most pick up the file after a restart or config reload.
 | Pantheon Terminal | [pantheon-terminal/srcery_pantheon-terminal.sh](./pantheon-terminal/srcery_pantheon-terminal.sh) |
 | PuTTY | [putty/srcery_putty.reg](./putty/srcery_putty.reg) |
 | st | [st/srcery_st.h](./st/srcery_st.h) |
+| Terminal.app | [terminal_app/srcery_terminal_app.terminal](./terminal_app/srcery_terminal_app.terminal) |
 | Terminator | [terminator/srcery_terminator.config](./terminator/srcery_terminator.config) |
 | Termite | [termite/srcery_termite.ini](./termite/srcery_termite.ini) |
 | Termux | [termux/srcery_colors.properties](./termux/srcery_colors.properties) |
