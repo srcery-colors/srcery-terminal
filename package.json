@@ -32,7 +32,7 @@
     "@biomejs/biome": "2.6.11",
     "@srcery-colors/srcery-palette": "2.1.1",
     "@types/node": "26.6.12",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "devEngines": {
     "runtime": {
