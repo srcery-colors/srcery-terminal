@@ -16,6 +16,7 @@ import { pantheon } from "./pantheon.ts";
 import { putty } from "./putty.ts";
 import { readme } from "./readme.ts";
 import { st } from "./st.ts";
+import { terminalApp } from "./terminal-app.ts";
 import { terminator } from "./terminator.ts";
 import { termite } from "./termite.ts";
 import { termux } from "./termux.ts";
@@ -110,6 +111,11 @@ export const formats = {
     label: "st",
     output: "st/srcery_st.h",
     render: st,
+  },
+  terminalapp: {
+    label: "Terminal.app",
+    output: "terminal_app/srcery_terminal_app.terminal",
+    render: terminalApp,
   },
   terminator: {
     label: "Terminator",
