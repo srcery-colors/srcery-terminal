@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import test from "node:test";
 import { palette } from "../palette.ts";
-import { terminal } from "../terminal.ts";
 import { encodeTerminalColor, terminalApp } from "./terminal-app.ts";
 
 const deviceRgbAnsiBlack = [
@@ -28,13 +27,17 @@ test("encodeTerminalColor pads components to ten decimals", () => {
 
 test("terminalApp uses the shared terminal colors", () => {
   const output = terminalApp(palette);
-  const t = terminal(palette);
   assert.ok(output.includes("<key>name</key>\n\t<string>srcery</string>"));
-  assert.ok(
-    output.includes(
-      `<key>SelectionColor</key>\n\t<data>\n\t${encodeTerminalColor(t.selectionBackground.rgb)}\n\t</data>`,
-    ),
-  );
   assert.ok(output.includes("<key>TextColor</key>"));
   assert.ok(output.includes("<key>TextBoldColor</key>"));
+});
+
+test("terminalApp uses a selection color that contrasts with text", () => {
+  const output = terminalApp(palette);
+  const dataBlock = (key: string, rgb: readonly number[]) =>
+    `<key>${key}</key>\n\t<data>\n\t${encodeTerminalColor(rgb)}\n\t</data>`;
+  assert.ok(output.includes(dataBlock("SelectionColor", palette.blue.rgb)));
+  assert.ok(
+    !output.includes(dataBlock("SelectionColor", palette.bright_white.rgb)),
+  );
 });

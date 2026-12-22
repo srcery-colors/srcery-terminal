@@ -68,7 +68,10 @@ export const terminalApp = (p: Palette): string => {
   const special: Array<[string, PaletteColor]> = [
     ["BackgroundColor", t.background],
     ["CursorColor", t.cursor],
-    ["SelectionColor", t.selectionBackground],
+    // Terminal.app has no selection foreground color and draws selected text
+    // using the cell's foreground color. Use a mid-luminance palette color so
+    // selected text stays readable instead of matching t.foreground.
+    ["SelectionColor", p.blue],
     ["TextBoldColor", t.foreground],
     ["TextColor", t.foreground],
   ];
