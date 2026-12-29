@@ -1,4 +1,6 @@
 ---
 minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - "@srcery-colors/srcery-palette" # our own package; a maintainer approves each release
 trustPolicy: no-downgrade
 strictDepBuilds: true
