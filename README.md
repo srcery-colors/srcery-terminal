@@ -73,6 +73,7 @@ All configurations use the
 | ![dark_blue](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dark_blue_24.jpg) | dark_blue  | 24 | #1E5181 | 30, 81, 129 | 209, 62%, 31% |
 | ![dark_yellow](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dark_yellow_24.jpg) | dark_yellow  | 94 | #433519 | 67, 53, 25 | 40, 46%, 18% |
 | ![dim_green](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dim_green_24.jpg) | dim_green  | 28 | #2E5C2E | 46, 92, 46 | 119, 33%, 27% |
+| ![dim_red](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/dim_red_24.jpg) | dim_red  | 124 | #AF0000 | 175, 0, 0 | 0, 100%, 34% |
 | ![orange](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/orange_24.jpg) | orange  | 202 | #FF5F00 | 255, 95, 0 | 22, 100%, 50% |
 | ![bright_orange](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/bright_orange_24.jpg) | bright_orange  | 208 | #FF8700 | 255, 135, 0 | 32, 100%, 50% |
 | ![teal](https://raw.githubusercontent.com/srcery-colors/srcery-assets/master/swatch/teal_24.jpg) | teal  | 30 | #008080 | 0, 128, 128 | 180, 100%, 25% |
